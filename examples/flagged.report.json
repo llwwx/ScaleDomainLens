@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "series": 1,
+    "points": 2,
+    "visible": 0,
+    "violations": 3
+  },
+  "details": {
+    "series": [
+      {
+        "id": "A",
+        "points": 2,
+        "fully_visible": 0
+      }
+    ],
+    "violations": [
+      {
+        "series": "A",
+        "index": 0,
+        "axis": "y",
+        "reason": "nonpositive_log"
+      },
+      {
+        "series": "A",
+        "index": 0,
+        "axis": "y",
+        "reason": "viewport_clipping"
+      },
+      {
+        "series": "A",
+        "index": 1,
+        "axis": "y",
+        "reason": "viewport_clipping"
+      }
+    ]
+  }
+}
