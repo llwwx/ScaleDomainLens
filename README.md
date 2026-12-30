@@ -105,7 +105,7 @@ scaledomainlens examples/clean.json --json > report.json
 
 ## Input and output
 
-axis map x/y {scale:linear/log, optional limits:[lo,hi]}; series [{id,points:[{x,y, optional x_low/x_high/y_low/y_high}]}]. Error bounds must both exist and contain the point.
+`axes` defines `x` and `y`. Each axis specifies a `scale` of `linear` or `log` and optional increasing `limits`. Each entry in `series` has an `id` and `points` with `x` and `y` coordinates. Supply error bounds in pairs (`x_low` and `x_high` or `y_low` and `y_high`) enclosing the point.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

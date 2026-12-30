@@ -62,7 +62,7 @@ scaledomainlens examples/flagged.json
 
 ## 工作原理
 
-axes 声明 x、y 轴的 linear 或 log 比例及可选 limits。series 的 points 提供坐标和成对的上下界，检查范围、正值和可见性。
+逐点检查坐标、可选误差区间与线性或对数轴范围。分别记录非正值、无效区间和被视窗裁剪的点，再统计每个序列中仍可见的点数。
 
 ## 集成示例
 
@@ -105,7 +105,7 @@ scaledomainlens examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`axes` 为 `x`、`y` 分别指定 `scale`（`linear` 或 `log`）及可选的递增范围 `limits`。`series` 的每项包含 `id` 和 `points`。每个点都需 `x` 和 `y`。误差界限 `x_low`、`x_high` 或 `y_low`、`y_high` 必须成对提供，且区间应包含对应坐标。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -141,7 +141,7 @@ scaledomainlens [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-只核对数值，不渲染图像。
+线性轴允许负值。对数轴要求坐标和误差界限都严格为正。检查只处理数值，不读取或渲染图像文件。
 
 ## 开发验证
 
