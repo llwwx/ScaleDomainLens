@@ -1,38 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>ScaleDomainLens · A log axis receives zero.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A log axis receives zero.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">visible</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">series</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">visible</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">series</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">Will the whole interval fit?</title>
+<desc id="desc">The point at 10 is visible, but the interval ends at 120. Extending the logarithmic axis from 100 to 120 preserves the lower bound of 0.1.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#f1f6f8" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#152e46" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >The upper bound crosses the viewport</text>
+<text x="1156.0" y="54.0" fill="#4a5e71" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >limits.json  /  log y</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#c3ccd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M136.00 333.00 L670.00 333.00" fill="none" stroke="#c3ccd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116.0" y="340.0" fill="#4a5e71" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="520" text-anchor="end" letter-spacing="0" xml:space="preserve" >0.1</text>
+<path d="M136.00 267.00 L670.00 267.00" fill="none" stroke="#c3ccd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116.0" y="274.0" fill="#4a5e71" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="520" text-anchor="end" letter-spacing="0" xml:space="preserve" >1</text>
+<path d="M136.00 201.00 L670.00 201.00" fill="none" stroke="#c3ccd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="116.0" y="208.0" fill="#4a5e71" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="520" text-anchor="end" letter-spacing="0" xml:space="preserve" >10</text>
+<path d="M136.00 135.00 L670.00 135.00" fill="none" stroke="#bb3629" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="116.0" y="142.0" fill="#4a5e71" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="520" text-anchor="end" letter-spacing="0" xml:space="preserve" >100</text>
+<path d="M270.00 286.87 L270.00 247.13" fill="none" stroke="#12619c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M256.00 286.87 L284.00 286.87" fill="none" stroke="#12619c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M256.00 247.13 L284.00 247.13" fill="none" stroke="#12619c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="270.00" cy="267.00" r="8.00" fill="#12619c" stroke="none" stroke-width="1" />
+<text x="291.0" y="273.0" fill="#12619c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >1</text>
+<text x="270.0" y="359.0" fill="#152e46" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="17.00" font-weight="560" text-anchor="middle" letter-spacing="0" xml:space="preserve" >x = 0</text>
+<path d="M518.00 220.87 L518.00 129.77" fill="none" stroke="#bb3629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M504.00 220.87 L532.00 220.87" fill="none" stroke="#bb3629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M504.00 129.77 L532.00 129.77" fill="none" stroke="#bb3629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="518.00" cy="201.00" r="8.00" fill="#bb3629" stroke="none" stroke-width="1" />
+<text x="539.0" y="207.0" fill="#bb3629" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >10</text>
+<text x="518.0" y="359.0" fill="#152e46" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="17.00" font-weight="560" text-anchor="middle" letter-spacing="0" xml:space="preserve" >x = 1</text>
+<text x="545.0" y="119.0" fill="#bb3629" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >120</text>
+<path d="M738.00 101.00 L738.00 347.00" fill="none" stroke="#c3ccd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="793.0" y="148.0" fill="#4a5e71" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="520" text-anchor="start" letter-spacing="0" xml:space="preserve" >Current y limits</text>
+<text x="791.0" y="197.0" fill="#bb3629" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="32.00" font-weight="670" text-anchor="start" letter-spacing="0" xml:space="preserve" >[0.1, 100]</text>
+<text x="793.0" y="264.0" fill="#4a5e71" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="520" text-anchor="start" letter-spacing="0" xml:space="preserve" >Suggested y limits</text>
+<text x="791.0" y="313.0" fill="#12619c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="32.00" font-weight="670" text-anchor="start" letter-spacing="0" xml:space="preserve" >[0.1, 120]</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#152e46" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#f1f6f8" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Only one of the two intervals fits</text>
+<text x="1154.0" y="413.0" fill="#f1f6f8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >viewport_clipping</text>
 </svg>

@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ScaleDomainLens · Catch invisible points and invalid scale domains before plotting." width="100%">
-
-**Find clipped error bars and calculate limits that include them.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="ScaleDomainLens · Will the whole interval fit?" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ScaleDomainLens/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Check plotted points and error bounds against scale domains and axis limits, then inspect suggested limits before exporting a chart.**
+
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 The point at 10 fits a log axis ending at 100. Its upper bound at 120 does not. The suggested range keeps the existing lower limit of 0.1 and extends only the top.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python scaledomainlens.py examples/limits.json --json
@@ -22,11 +22,20 @@ python scaledomainlens.py examples/limits.json --json
 
 [Input](examples/limits.json) → [Full report](examples/limits.report.json) · `REVIEW` · exit `1`.
 
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"series":1,"points":2,"visible":1,"violations":1,"blocked_axes":0}
 ```
+
+</details>
+
+<img src="assets/concept.svg" alt="The point at 10 is visible, but the interval ends at 120. Extending the logarithmic axis from 100 to 120 preserves the lower bound of 0.1." width="100%">
+
+> Inspect the full extent before approving a plot. The suggested range widens the current viewport without editing the source data.
 
 ## When can changing the viewport help?
 
@@ -40,7 +49,9 @@ A malformed interval, a nonpositive log value or a constant range with no valid 
 - An error bar crosses the domain.
 - An axis limit clips an observation.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · violations" width="100%">
+## How it works
+
+Check each supplied series' x/y point and optional uncertainty bounds against linear or log axis domains, report nonpositive values, invalid bounds and explicit viewport clipping. Compute surviving point counts; never silently drop a point.
 
 ## Quick start
 
@@ -58,11 +69,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 scaledomainlens examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="ScaleDomainLens terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Check each supplied series' x/y point and optional uncertainty bounds against linear or log axis domains, report nonpositive values, invalid bounds and explicit viewport clipping. Compute surviving point counts; never silently drop a point.
+<img src="assets/demo.svg" alt="ScaleDomainLens terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -144,6 +151,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Numerical preflight only; does not render or read figure files. Linear axes permit negative values; log axes require positive points and error bounds.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
