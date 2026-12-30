@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Catch invisible points and invalid scale domains before plotting."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,12 +58,41 @@ PROJECT = "ScaleDomainLens"
 TAGLINE = "Catch invisible points and invalid scale domains before plotting."
 
 
+def _advice(axes, extrema, issues):
+    """Only propose valid bounds, preserving every part of an existing viewport."""
+    result = {}
+    for name, axis in axes.items():
+        lo, hi = extrema[name]
+        limits = axis.get("limits")
+        blockers = sorted(
+            {
+                row["reason"]
+                for row in issues
+                if row["axis"] == name and row["reason"] != "viewport_clipping"
+            }
+        )
+        if limits:
+            lo, hi = min(lo, limits[0]), max(hi, limits[1])
+        if lo == hi and not blockers:
+            blockers.append("constant_domain")
+        result[name] = {
+            "extent": extrema[name],
+            "suggested_limits": None if blockers else [lo, hi],
+            "blockers": blockers,
+        }
+    return result
+
+
 def analyze(data, base_dir):
+    suggest = data.get("suggest_limits", False)
+    if not isinstance(suggest, bool):
+        raise ValueError("suggest_limits must be boolean")
+    extrema = {"x": [math.inf, -math.inf], "y": [math.inf, -math.inf]}
     axes = data["axes"]
     if not isinstance(axes, dict) or axes.keys() != {"x", "y"}:
         raise ValueError("need axes")
     for a in axes.values():
-        if a["scale"] not in ("linear", "log"):
+        if not isinstance(a, dict) or a["scale"] not in ("linear", "log"):
             raise ValueError("unsupported scale")
         if "limits" in a:
             lim = a["limits"]
@@ -98,6 +134,10 @@ def analyze(data, base_dir):
                         )
                         fail = True
                     vals.extend([lower, h])
+                if suggest:
+                    extent = extrema[axis]
+                    extent[0] = min(extent[0], *vals)
+                    extent[1] = max(extent[1], *vals)
                 if a["scale"] == "log" and min(vals) <= 0:
                     issues.append(
                         {"series": k, "index": i, "axis": axis, "reason": "nonpositive_log"}
@@ -112,7 +152,7 @@ def analyze(data, base_dir):
         out.append({"id": k, "points": len(pts), "fully_visible": good})
     if not out:
         raise ValueError("need series")
-    return report(
+    result = report(
         not issues,
         {
             "series": len(out),
@@ -122,6 +162,11 @@ def analyze(data, base_dir):
         },
         {"series": out, "violations": issues},
     )
+    if suggest:
+        advice = _advice(axes, extrema, issues)
+        result["details"]["axis_advice"] = advice
+        result["summary"]["blocked_axes"] = sum(bool(row["blockers"]) for row in advice.values())
+    return result
 
 
 def main(argv=None):
@@ -135,12 +180,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="ScaleDomainLens · 科研图表对数轴、误差范围、视窗裁剪数值检查" width="100%">
 
-**科研图表对数轴、误差范围、视窗裁剪数值检查**
+**定位被裁掉的误差条，并计算能容纳它们的坐标范围。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+对数轴上限为 100，中心值 10 在视窗内，但误差上界 120 会被截断。建议保留原下限 0.1，只扩展上限。
+
+```bash
+python scaledomainlens.py examples/limits.json --json
+```
+
+[输入](examples/limits.json) → [完整报告](examples/limits.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"series":1,"points":2,"visible":1,"violations":1,"blocked_axes":0}
+```
+
+## 什么时候适合调整坐标范围？
+
+设置 `suggest_limits: true` 后查看 `details.axis_advice.y`。所有中心点与误差界限的观测范围为 `[0.5,120]`，建议范围为 `[0.1,120]`。原范围不会缩小。未指定原范围时，建议直接使用全部观测范围，不额外留白。
+
+若区间无效、对数轴出现非正值或常量数据没有有效跨度，该轴建议返回 `null`，原因见 `blockers`。原有可见性判定保持不变。工具只读取数值，不渲染或修改图表。
 
 ## 为什么用 ScaleDomainLens
 

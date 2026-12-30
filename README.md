@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="ScaleDomainLens · Catch invisible points and invalid scale domains before plotting." width="100%">
 
-**Catch invisible points and invalid scale domains before plotting.**
+**Find clipped error bars and calculate limits that include them.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+The point at 10 fits a log axis ending at 100. Its upper bound at 120 does not. The suggested range keeps the existing lower limit of 0.1 and extends only the top.
+
+```bash
+python scaledomainlens.py examples/limits.json --json
+```
+
+[Input](examples/limits.json) → [Full report](examples/limits.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"series":1,"points":2,"visible":1,"violations":1,"blocked_axes":0}
+```
+
+## When can changing the viewport help?
+
+Set `suggest_limits: true` and inspect `details.axis_advice.y`. The observed extent is `[0.5,120]` across all points and bounds. The suggested limits are `[0.1,120]`. Existing limits never shrink. With no supplied limits, the proposal uses the full observed extent without padding.
+
+A malformed interval, a nonpositive log value or a constant range with no valid span suppresses the proposal for that axis. Inspect `blockers`. The original visibility decision is unchanged. The checker reads numbers only and does not render or modify a plot.
 
 ## Why ScaleDomainLens?
 

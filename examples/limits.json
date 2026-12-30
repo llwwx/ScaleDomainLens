@@ -1,0 +1,34 @@
+{
+  "axes": {
+    "x": {
+      "scale": "linear"
+    },
+    "y": {
+      "scale": "log",
+      "limits": [
+        0.1,
+        100
+      ]
+    }
+  },
+  "series": [
+    {
+      "id": "A",
+      "points": [
+        {
+          "x": 0,
+          "y": 1,
+          "y_low": 0.5,
+          "y_high": 2
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "y_low": 5,
+          "y_high": 120
+        }
+      ]
+    }
+  ],
+  "suggest_limits": true
+}

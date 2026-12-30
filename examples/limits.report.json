@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "series": 1,
+    "points": 2,
+    "visible": 1,
+    "violations": 1,
+    "blocked_axes": 0
+  },
+  "details": {
+    "series": [
+      {
+        "id": "A",
+        "points": 2,
+        "fully_visible": 1
+      }
+    ],
+    "violations": [
+      {
+        "series": "A",
+        "index": 1,
+        "axis": "y",
+        "reason": "viewport_clipping"
+      }
+    ],
+    "axis_advice": {
+      "x": {
+        "extent": [
+          0.0,
+          1.0
+        ],
+        "suggested_limits": [
+          0.0,
+          1.0
+        ],
+        "blockers": []
+      },
+      "y": {
+        "extent": [
+          0.5,
+          120.0
+        ],
+        "suggested_limits": [
+          0.1,
+          120.0
+        ],
+        "blockers": []
+      }
+    }
+  }
+}
